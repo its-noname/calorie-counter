@@ -1,0 +1,209 @@
+﻿* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f5f7;
+  color: #1c1c1e;
+  margin: 0;
+  padding: 16px;
+}
+
+.app { max-width: 520px; margin: 0 auto; }
+
+.panel {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0 0 4px; }
+h3 { font-size: 15px; margin: 0 0 10px; color: #1c1c1e; }
+
+label, #lang-label {
+  display: block;
+  font-size: 13px;
+  color: #5a5a60;
+  margin: 10px 0 6px;
+}
+
+input[type="number"], select, #search-input, #custom-name,
+#custom-calories, #custom-protein, #custom-fat, #custom-carbs {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #d8d8dd;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  outline: none;
+  margin-bottom: 8px;
+}
+
+input[type="number"]:focus, select:focus, #search-input:focus,
+#custom-name:focus, #custom-calories:focus, #custom-protein:focus,
+#custom-fat:focus, #custom-carbs:focus {
+  border-color: #4f7cff;
+  box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.12);
+}
+
+button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #4f7cff;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#add-button { width: 100%; margin-top: 4px; }
+#custom-save-button { width: 100%; margin-top: 4px; }
+
+#lang-ru, #lang-en { width: auto; padding: 7px 14px; margin-left: 8px; }
+#lang-panel { display: flex; align-items: center; gap: 8px; }
+
+button:hover { background: #6b92ff; }
+button:active {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+  background: #4570e8;
+}
+
+#new-day-button, #clear-all-button {
+  width: 100%;
+  margin: 6px 0 2px;
+  background: #fff;
+  color: #5a5a60;
+  border: 1px solid #d8d8dd;
+}
+#new-day-button:hover, #clear-all-button:hover { background: #fff; color: #c0392b; border-color: #e8c9c4; }
+#new-day-button:active, #clear-all-button:active { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12); background: #f7f7f7; }
+
+#history-back-button { width: 100%; margin-top: 8px; }
+
+/* История: строка «дата (N)» + кнопка-×. Дата — вся ширина (клик открывает день),
+   × — маленькая контурная справа, не акцентная (как «Очистить всё», не как «Добавить»). */
+#history-list { display: flex; flex-direction: column; gap: 6px; }
+.history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.history-row > button:first-child {
+  width: auto;
+  flex: 1 1 auto;
+  padding: 8px 12px;
+  background: #fff;
+  color: #1c1c1e;
+  border: 1px solid #d8d8dd;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 10px;
+}
+.history-row > button:first-child:hover { background: #f0f2f6; color: #1c1c1e; border-color: #4f7cff; }
+.history-delete {
+  width: auto;
+  flex: 0 0 36px;
+  padding: 8px 0;
+  background: #fff;
+  color: #5a5a60;
+  border: 1px solid #d8d8dd;
+  border-radius: 10px;
+  font-size: 18px;
+  line-height: 1;
+}
+.history-delete:hover { background: #fff; color: #c0392b; border-color: #e8c9c4; }
+.history-delete:active { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12); background: #f7f7f7; }
+
+#entries-list { list-style: none; margin: 0; padding: 0; }
+#entries-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #ececef;
+  font-size: 15px;
+}
+#entries-list li:last-child { border-bottom: none; }
+
+#entries-list button {
+  width: auto;
+  padding: 6px 12px;
+  background: #fff;
+  color: #c0392b;
+  border: 1px solid #e8c9c4;
+}
+#entries-list button:hover { background: #fdf0ef; }
+
+#total-text, #remaining-text { margin: 4px 0; font-weight: 600; }
+#remaining-text { color: #4f7cff; }
+#macros-line { margin: 4px 0; color: #5a5a60; font-size: 14px; font-weight: 400; }
+
+#meals-box { margin: 6px 0 4px; }
+.meal-line { margin: 2px 0; font-size: 13px; color: #444; }
+
+#norm-bar-track {
+  margin: 8px 0 4px;
+  height: 14px;
+  background: #e6e8ec;
+  border-radius: 8px;
+  overflow: hidden;
+}
+#norm-bar-track .norm-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #4f7cff;
+  border-radius: 8px;
+  transition: width 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#norm-bar-track .norm-bar-fill.over { background: #e8833a; }
+
+#congrat-box {
+  background: #eafaf0;
+  border: 1px solid #bfe6cd;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+}
+#congrat-box h2 { color: #1c7c3c; margin: 0 0 6px; font-size: 17px; }
+#congrat-box p { margin: 0; color: #2a6b3f; font-size: 14px; }
+
+#search-wrap { margin-bottom: 6px; }
+#meal-wrap { margin-top: 2px; }
+
+#custom-box { display: flex; flex-wrap: wrap; gap: 8px; }
+#custom-box > input { flex: 1 1 140px; }
+#custom-box > #custom-name { flex: 1 1 100%; }
+#custom-box > #custom-save-button { flex: 0 0 100%; margin-top: 2px; }
+#custom-box > h3 { flex: 0 0 100%; margin-bottom: 6px; }
+.status-line { flex: 0 0 100%; margin: 6px 0 0; color: #5a5a60; font-size: 13px; }
+
+@media (max-width: 480px) {
+  body { padding: 10px; }
+  .panel { padding: 14px 14px; border-radius: 10px; }
+  h1 { font-size: 20px; }
+  input[type="number"], select, #search-input,
+  #custom-name, #custom-calories, #custom-protein, #custom-fat, #custom-carbs { font-size: 16px; padding: 9px 10px; }
+  #add-button, #custom-save-button, #new-day-button, #clear-all-button, #history-back-button { padding: 12px; }
+  #entries-list li { font-size: 15px; padding: 9px 0; }
+  #norm-bar-track { height: 12px; }
+  #custom-box { flex-direction: column; }
+  #custom-box > input { flex: 0 0 auto; width: 100%; }
+  #meal-wrap select { font-size: 16px; }
+  #history-list button { font-size: 14px; padding: 10px 12px; }
+  .history-delete { flex: 0 0 34px; font-size: 16px; }
+}
