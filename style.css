@@ -86,15 +86,8 @@ button:active {
 
 #history-back-button { width: 100%; margin-top: 8px; }
 
-/* История: строка «дата (N)» + кнопка-×. Дата — вся ширина (клик открывает день),
-   × — маленькая контурная справа, не акцентная (как «Очистить всё», не как «Добавить»). */
 #history-list { display: flex; flex-direction: column; gap: 6px; }
-.history-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
+.history-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .history-row > button:first-child {
   width: auto;
   flex: 1 1 auto;
@@ -184,6 +177,7 @@ button:active {
 
 #search-wrap { margin-bottom: 6px; }
 #meal-wrap { margin-top: 2px; }
+#unit-wrap { margin-top: 2px; }
 
 #custom-box { display: flex; flex-wrap: wrap; gap: 8px; }
 #custom-box > input { flex: 1 1 140px; }
@@ -203,7 +197,7 @@ button:active {
   #norm-bar-track { height: 12px; }
   #custom-box { flex-direction: column; }
   #custom-box > input { flex: 0 0 auto; width: 100%; }
-  #meal-wrap select { font-size: 16px; }
+  #meal-wrap select, #unit-wrap select { font-size: 16px; }
   #history-list button { font-size: 14px; padding: 10px 12px; }
   .history-delete { flex: 0 0 34px; font-size: 16px; }
 }

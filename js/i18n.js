@@ -53,7 +53,11 @@
     historyDeleteHint: "Удалить день из истории",
     congratsTitle: "Месяц с счётчиком!",
     congratsText: "Прошёл месяц с первого сохранённого дня. За всё время — {total} ккал за {days} дн.",
-    congratsDays: "дн."
+    congratsDays: "дн.",
+    unitLabel: "Единица",
+    unitGrams: "граммы",
+    unitPcs: "штуки",
+    unitPcsShort: "шт"
   },
   en: {
     title: "Calorie Counter",
@@ -109,7 +113,11 @@
     historyDeleteHint: "Delete day from history",
     congratsTitle: "One month with the counter!",
     congratsText: "A month passed since the first saved day. Total over everything — {total} kcal across {days} days.",
-    congratsDays: "days"
+    congratsDays: "days",
+    unitLabel: "Unit",
+    unitGrams: "grams",
+    unitPcs: "pieces",
+    unitPcsShort: "pcs"
   }
 };
 
